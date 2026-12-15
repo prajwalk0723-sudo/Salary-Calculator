@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Calculator Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>Salary Calculator</h1>
+        <p>Employee Payroll Management System</p>
+    </div>
+    <span class="status">● Payroll Dashboard</span>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>Welcome to Payroll Dashboard</h2>
+        <p>Calculate employee salary and generate salary slips easily.</p>
+    </section>
+
+    <section class="dashboard">
+        <div class="card">
+            <p>Basic Salary</p>
+            <h2 id="basicCard">₹0</h2>
+        </div>
+        <div class="card">
+            <p>Gross Salary</p>
+            <h2 id="grossCard">₹0</h2>
+        </div>
+        <div class="card">
+            <p>Total Deductions</p>
+            <h2 id="deductionCard">₹0</h2>
+        </div>
+        <div class="card highlight">
+            <p>Net Monthly Salary</p>
+            <h2 id="netCard">₹0</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Employee Details</h2>
+
+        <div class="form-grid">
+            <div class="field">
+                <label>Employee Name</label>
+                <input type="text" id="employeeName"
+                       placeholder="Enter employee name" required>
+            </div>
+
+            <div class="field">
+                <label>Employee ID</label>
+                <input type="text" id="employeeId"
+                       placeholder="Enter employee ID" required>
+            </div>
+
+            <div class="field">
+                <label>Department</label>
+                <input type="text" id="department"
+                       placeholder="Enter department" required>
+            </div>
+
+            <div class="field">
+                <label>Designation</label>
+                <input type="text" id="designation"
+                       placeholder="Enter designation">
+            </div>
+
+            <div class="field">
+                <label>Salary Month</label>
+                <input type="month" id="salaryMonth" required>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Salary Information (Monthly)</h2>
+
+        <div class="form-grid">
+            <div class="field">
+                <label>Basic Salary (₹)</label>
+                <input type="number" id="basic" min="0"
+                       step="0.01" placeholder="Example: 25000">
+            </div>
+
+            <div class="field">
+                <label>HRA (₹)</label>
+                <input type="number" id="hra" min="0"
+                       step="0.01" placeholder="Example: 5000">
+            </div>
+
+            <div class="field">
+                <label>DA (₹)</label>
+                <input type="number" id="da" min="0"
+                       step="0.01" placeholder="Example: 3000">
+            </div>
+
+            <div class="field">
+                <label>Other Allowances (₹)</label>
+                <input type="number" id="allowances" min="0"
+                       step="0.01" placeholder="Example: 2000">
+            </div>
+
+            <div class="field">
+                <label>Provident Fund (PF) (₹)</label>
+                <input type="number" id="pf" min="0"
+                       step="0.01" placeholder="Example: 1800">
+            </div>
+
+            <div class="field">
+                <label>Professional Tax (₹)</label>
+                <input type="number" id="tax" min="0"
+                       step="0.01" placeholder="Example: 200">
+            </div>
+
+            <div class="field">
+                <label>Other Deductions (₹)</label>
+                <input type="number" id="otherDeduction" min="0"
+                       step="0.01" placeholder="Example: 500">
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="calculate" id="calculateBtn">
+                Calculate Salary
+            </button>
+            <button class="reset" id="resetBtn" type="button">
+                Reset
+            </button>
+        </div>
+
+        <p id="error" role="alert"></p>
+    </section>
+
+    <section class="panel results" id="results" hidden>
+        <h2>Salary Breakdown</h2>
+
+        <div class="result-grid">
+            <div>
+                <p>Gross Monthly Salary</p>
+                <h3 id="grossResult">₹0</h3>
+            </div>
+            <div>
+                <p>Total Deductions</p>
+                <h3 id="deductionResult">₹0</h3>
+            </div>
+            <div>
+                <p>Net Monthly Salary</p>
+                <h3 id="netResult">₹0</h3>
+            </div>
+            <div>
+                <p>Annual Net Salary</p>
+                <h3 id="annualResult">₹0</h3>
+            </div>
+        </div>
+
+        <div class="slip" id="printSlip"></div>
+
+        <div class="actions">
+            <button class="calculate" id="printBtn">
+                Print Salary Slip
+            </button>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Salary Calculator Project | Built with HTML, CSS & JavaScript</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
